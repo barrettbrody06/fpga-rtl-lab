@@ -1,1 +1,22 @@
-#Add entries later for generated waveforms, build output, Python cache, virtual environments, and simulator artifacts.
+# Vivado generated output
+vivado/*/*.cache/
+vivado/*/*.hw/
+vivado/*/*.ip_user_files/
+vivado/*/*.sim/
+vivado/*/*.runs/
+vivado/*/*.Xil/
+
+# Vivado journals and logs
+vivado*.jou
+vivado*.log
+*.str
+
+# Simulator artifacts
+*.wdb
+waves/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
