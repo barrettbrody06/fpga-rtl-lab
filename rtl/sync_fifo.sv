@@ -34,7 +34,7 @@ module sync_fifo (
         else begin
             if (write_accept) begin
                 memory[write_ptr] <= wr_data;
-                read_ptr <= read_ptr + 1'b1;
+                write_ptr <= write_ptr + 1'b1;
             end
             
             if (read_accept) begin
