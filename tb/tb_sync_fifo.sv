@@ -61,12 +61,15 @@ module tb_sync_fifo;
         wr_data = 8'h00;
         
         @(posedge clk);
-        reset = 1'b0;
         #1;
         //check reset
         if (!empty || full) begin
             $error("Reset failed: expected empty=1 and full=0");
         end
+
+        // release reset on a falling edge, away from the sampling edge
+        @(negedge clk);
+        reset = 1'b0;
         
         //write 3vals for test
         write_fifo(8'h0C);
